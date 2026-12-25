@@ -54,7 +54,7 @@ export function ImageBand({ name, as = "window", line, position = "" }: Props) {
         {Array.from({ length: SLATS }, (_, i) => (
           <div key={i} data-slat className="relative -mr-px h-full flex-1 overflow-hidden">
             <div className="absolute inset-y-0" style={{ width: `${SLATS * 100}%`, left: `${i * -100}%` }}>
-              <Image src={shot.src} alt={i ? "" : shot.alt} fill sizes="(min-width: 768px) 100vw, 190vw" className={`object-cover ${position}`} />
+              <Image src={shot.src} alt={i ? "" : shot.alt} fill sizes="(min-width: 768px) 100vw, 190vw" style={{ objectPosition: shot.focus }} className={`object-cover ${position}`} />
             </div>
           </div>
         ))}
@@ -66,7 +66,7 @@ export function ImageBand({ name, as = "window", line, position = "" }: Props) {
       <div ref={root} className="relative h-[70svh] lg:motion-safe:h-[230vh]">
         <div className="sticky top-0 h-[70svh] overflow-hidden lg:h-svh">
           <div data-pan className="absolute inset-y-0 left-0 w-full origin-left lg:w-[137vw]">
-            <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 768px) 140vw, 190vw" className={`object-cover ${position}`} />
+            <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 768px) 140vw, 190vw" style={{ objectPosition: shot.focus }} className={`object-cover ${position}`} />
           </div>
         </div>
       </div>
@@ -77,7 +77,7 @@ export function ImageBand({ name, as = "window", line, position = "" }: Props) {
       <figure ref={root} className="relative overflow-x-clip py-10 lg:py-20">
         <div className="relative ml-[14vw] h-[62svh] overflow-hidden lg:ml-[36vw] lg:h-[118vh]">
           <div data-pan className="absolute inset-x-0 -inset-y-[8%]">
-            <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 768px) 130vw, 190vw" className={`object-cover ${position}`} />
+            <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 768px) 130vw, 190vw" style={{ objectPosition: shot.focus }} className={`object-cover ${position}`} />
           </div>
         </div>
         {line && (
@@ -92,7 +92,7 @@ export function ImageBand({ name, as = "window", line, position = "" }: Props) {
     <div ref={root} className="relative h-[70svh] lg:h-[105vh]">
       <div data-open className="absolute inset-0 overflow-hidden">
         <div data-pan className="absolute inset-x-0 -inset-y-[8%]">
-          <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 768px) 110vw, 190vw" className={`object-cover ${position}`} />
+          <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 768px) 110vw, 190vw" style={{ objectPosition: shot.focus }} className={`object-cover ${position}`} />
         </div>
       </div>
     </div>

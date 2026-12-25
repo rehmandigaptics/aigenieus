@@ -73,7 +73,9 @@ export function Cases({ title, items, photo, look = "follow", ground = "" }: Pro
     <section className={`grid lg:grid-cols-2 ${ground}`}>
       {has && (
         <div className="relative h-[64svh] lg:sticky lg:top-0 lg:h-svh">
-          <Shot name={photo} sizes="(min-width: 1024px) 90vw, 180vw" />
+          <div className="absolute inset-0">
+            <Shot name={photo} sizes="(min-width: 1024px) 90vw, 180vw" />
+          </div>
         </div>
       )}
       <div className={`gutter py-20 lg:py-0 ${has ? "lg:pl-[5vw]" : "lg:col-span-2"}`}>

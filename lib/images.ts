@@ -49,7 +49,8 @@ export type ImageKey =
   | "dirEducation"
   | "dirProfessional";
 
-export const images: Partial<Record<ImageKey, { src: string; alt: string }>> = {
+/** focus: the point to keep in view when a frame crops the picture. */
+export const images: Partial<Record<ImageKey, { src: string; alt: string; focus?: string }>> = {
   about: {
     src: "/images/about/studio-at-dusk.webp",
     alt: "An empty studio at dusk, two monitors still glowing on a long desk above the city",
@@ -69,10 +70,12 @@ export const images: Partial<Record<ImageKey, { src: string; alt: string }>> = {
   agents: {
     src: "/images/ai-agent-development/control-desk.webp",
     alt: "A curved steel control desk with one glowing blue button and an empty chair",
+    focus: "26% 50%",
   },
   agents2: {
     src: "/images/ai-agent-development/returns-desk.webp",
     alt: "An opened parcel with a brass lamp inside, next to a scanner and a tablet",
+    focus: "4% 50%",
   },
   automation: {
     src: "/images/business-process-automation/sorting-line.webp",
@@ -93,6 +96,7 @@ export const images: Partial<Record<ImageKey, { src: string; alt: string }>> = {
   software: {
     src: "/images/custom-ai-software/pump-and-tablet.webp",
     alt: "A blue industrial pump with a rugged tablet in front showing its outline",
+    focus: "22% 50%",
   },
   software2: {
     src: "/images/custom-ai-software/wireframes-on-wall.webp",
