@@ -51,7 +51,7 @@ export function Footer() {
         >
           Powered by
           <Image
-            src="/images/360growthlab.avif"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/360growthlab.avif`}
             alt="360GrowthLab (opens in a new tab)"
             width={256}
             height={68}

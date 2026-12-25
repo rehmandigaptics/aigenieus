@@ -10,7 +10,8 @@ import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { mainNav } from "@/lib/site";
 
 export function Navbar() {
-  const pathname = usePathname();
+  // The GitHub Pages build adds a trailing slash to every address.
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
   const [panel, setPanel] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
