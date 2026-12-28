@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PageHero } from "@/components/page/PageHero";
 import { PageTransition } from "@/components/page/PageTransition";
 import { Reveal } from "@/components/page/Reveal";
@@ -40,11 +39,7 @@ export default function ContactPage() {
           <section className="day relative px-[clamp(1.25rem,5vw,7rem)] pb-24 pt-16 lg:py-32">
             <h2 className="display type-lg">Write to us</h2>
             <p className="mb-14 mt-5 max-w-lg text-lg text-silver lg:mb-20 lg:text-xl">
-              Want to give us more detail?{" "}
-              <Link href="/get-started" className="font-semibold text-frost underline decoration-volt decoration-2 underline-offset-[6px] transition-colors hover:text-volt">
-                Use the short project brief
-              </Link>{" "}
-              and we’ll have what we need to reply properly.
+              A few lines are plenty. Tell us about the task and we’ll take it from there.
             </p>
             <ContactForm />
           </section>

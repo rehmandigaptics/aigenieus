@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
 
 /** A statement whose words light up as they are read. */
-export function LitText({ children, className = "type-xl max-w-[18ch]" }: { children: string; className?: string }) {
+export function LitText({ as: Tag = "p", children, className = "type-xl max-w-[18ch]" }: { as?: "p" | "h2"; children: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
 
   useGSAP(() => {
@@ -17,8 +17,8 @@ export function LitText({ children, className = "type-xl max-w-[18ch]" }: { chil
   });
 
   return (
-    <p ref={ref} className={`display !leading-[1.02] ${className}`}>
+    <Tag ref={ref as never} className={`display !leading-[1.02] ${className}`}>
       {children}
-    </p>
+    </Tag>
   );
 }

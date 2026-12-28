@@ -83,6 +83,9 @@
 .split-line-mask {
   padding-bottom: 0.16em;
   margin-bottom: -0.16em;
+  /* Tight tracking lets the last letter lean past its box. */
+  padding-right: 0.08em;
+  margin-right: -0.08em;
 }
 
 /* The hero enters with CSS so it never waits for JavaScript. */
@@ -298,5 +301,12 @@
   }
   45% {
     transform: translateX(6px);
+  }
+}
+
+/* Dots travelling along a dashed line. */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -10;
   }
 }

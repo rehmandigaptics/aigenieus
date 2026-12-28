@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Field } from "@/components/ui/Field";
+import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { MessageReady } from "@/components/ui/MessageReady";
 import { checkEmail, problems, required } from "@/lib/forms";
 
@@ -17,10 +16,41 @@ const check = (v: Record<Key, string>) =>
     message: v.message.trim().length < 10 ? "Add a sentence or two so the right person can reply." : undefined,
   });
 
+const box = "block w-full rounded-xl border bg-white px-4 text-lg text-frost transition-[border-color,box-shadow] duration-200 focus:border-volt focus:outline-none focus:ring-3 focus:ring-volt/25";
+const edge = (error?: string) => (error ? "border-ultra" : "border-[#8c95a3] hover:border-steel");
+
+function Row({ name, label, error, wide, children }: { name: string; label: string; error?: string; wide?: boolean; children: ReactNode }) {
+  return (
+    <div className={wide ? "sm:col-span-2 lg:col-span-1 xl:col-span-2" : ""}>
+      <label htmlFor={name} className="mb-2 block font-medium">
+        {label}
+      </label>
+      {children}
+      {error && (
+        <p id={`${name}-error`} className="mt-2 font-medium text-ultra">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Dropdown({ className = "", ...rest }: ComponentProps<"select">) {
+  return (
+    <span className="relative block">
+      <select {...rest} className={`${box} ${edge()} h-14 cursor-pointer appearance-none pr-12 ${className}`} />
+      <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </span>
+  );
+}
+
+/** A short, plain form: two dropdowns, two lines and a message. */
 export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
   const [topic, setTopic] = useState(topics[0]);
-  const [picked, setPicked] = useState<string[]>([]);
+  const [service, setService] = useState("");
   const [values, setValues] = useState(empty);
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
   const [ready, setReady] = useState(false);
@@ -29,15 +59,17 @@ export function ContactForm() {
   const asks = topic === topics[0] || topic === topics[1];
 
   if (ready) {
-    return <MessageReady subject={`${topic}: ${values.name}`} body={`${asks && picked.length ? `Interested in: ${picked.join(", ")}\n\n` : ""}${values.message.trim()}\n\n${values.name}\n${values.email}`} onBack={() => setReady(false)} />;
+    return <MessageReady subject={`${topic}: ${values.name}`} body={`${asks && service ? `Interested in: ${service}\n\n` : ""}${values.message.trim()}\n\n${values.name}\n${values.email}`} onBack={() => setReady(false)} />;
   }
 
+  const errorOf = (key: Key) => (touched[key] ? errors[key] : undefined);
   const bind = (key: Key) => ({
+    id: key,
     name: key,
     value: values[key],
-    good: !!values[key] && !errors[key],
-    error: touched[key] ? errors[key] : undefined,
-    onChange: (e: React.ChangeEvent<HTMLInputElement & HTMLTextAreaElement>) => setValues((v) => ({ ...v, [key]: e.target.value })),
+    "aria-invalid": !!errorOf(key),
+    "aria-describedby": errorOf(key) ? `${key}-error` : undefined,
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValues((v) => ({ ...v, [key]: e.target.value })),
     onBlur: () => values[key] && setTouched((t) => ({ ...t, [key]: true })),
   });
 
@@ -53,45 +85,35 @@ export function ContactForm() {
         else setReady(true);
       }}
     >
-      <fieldset>
-        <legend className="text-silver">What’s it about?</legend>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {topics.map((t) => (
-            <label key={t} className="cursor-pointer">
-              <input type="radio" name="topic" value={t} checked={topic === t} onChange={() => setTopic(t)} className="peer sr-only" />
-              <span className="block rounded-full border border-gunmetal px-5 py-2.5 transition-colors duration-300 hover:border-steel peer-checked:border-volt peer-checked:bg-volt peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-volt">{t}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <div className={`grid transition-[grid-template-rows,opacity] duration-700 ease-out-expo motion-reduce:transition-none ${asks ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0"}`} inert={!asks}>
-        <fieldset className="min-w-0 overflow-hidden">
-          <legend className="pt-10 text-silver">Which of these sound right? Pick any.</legend>
-          <div className="mt-3">
-            {services.map((s) => {
-              const on = picked.includes(s);
-              return (
-                <label key={s} className="group relative flex cursor-pointer items-center justify-between gap-6 overflow-hidden border-b border-gunmetal px-1 py-2 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-volt">
-                  <input type="checkbox" name="service" value={s} checked={on} onChange={() => setPicked((p) => (on ? p.filter((x) => x !== s) : [...p, s]))} className="sr-only" />
-                  <span aria-hidden="true" className={`absolute inset-0 origin-left bg-volt transition-transform duration-700 ease-out-expo motion-reduce:transition-none ${on ? "" : "scale-x-0"}`} />
-                  <span className={`display relative text-[clamp(1.6rem,3vw,3.4rem)] transition-[color,translate] duration-500 ease-out-expo ${on ? "translate-x-3 text-white" : "group-hover:translate-x-3"}`}>{s}</span>
-                  <svg viewBox="0 0 20 20" className={`relative mr-2 size-6 transition-[rotate,color] duration-500 ease-out-expo ${on ? "rotate-45 text-white" : "text-steel"}`} aria-hidden="true">
-                    <path d="M10 2v16M2 10h16" stroke="currentColor" strokeWidth="2.5" />
-                  </svg>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <Row name="topic" label="What’s it about?" wide={!asks}>
+          <Dropdown id="topic" name="topic" value={topic} onChange={(e) => setTopic(e.target.value)}>
+            {topics.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </Dropdown>
+        </Row>
+        {asks && (
+          <Row name="service" label="What do you need? (optional)">
+            <Dropdown id="service" name="service" value={service} onChange={(e) => setService(e.target.value)}>
+              <option value="">Choose one</option>
+              {services.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </Dropdown>
+          </Row>
+        )}
+        <Row name="name" label="Your name" error={errorOf("name")}>
+          <input autoComplete="name" {...bind("name")} className={`${box} ${edge(errorOf("name"))} h-14`} />
+        </Row>
+        <Row name="email" label="Email" error={errorOf("email")}>
+          <input type="email" inputMode="email" autoComplete="email" {...bind("email")} className={`${box} ${edge(errorOf("email"))} h-14`} />
+        </Row>
+        <Row name="message" label="Your message" error={errorOf("message")} wide>
+          <textarea rows={5} {...bind("message")} className={`${box} ${edge(errorOf("message"))} resize-y py-3.5`} />
+        </Row>
       </div>
-      <div className="mt-10 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-        <Field label="Your name" autoComplete="name" {...bind("name")} />
-        <Field label="Email" type="email" inputMode="email" autoComplete="email" {...bind("email")} />
-        <div className="sm:col-span-2">
-          <Field multiline label="Your message" {...bind("message")} />
-        </div>
-      </div>
-      <button type="submit" className="mt-6 rounded-full bg-volt px-8 py-4 text-lg font-medium text-white transition-colors hover:bg-frost hover:text-void">
+      <button type="submit" className="mt-8 rounded-full bg-volt px-8 py-4 text-lg font-medium text-white transition-colors hover:bg-frost hover:text-void">
         Prepare message
       </button>
       <p className="mt-4 max-w-md text-steel">This opens in your own email app, so you’ll have a copy.</p>

@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
-/** The footer's oversized name, letters lifting into place as the page ends. */
+/** The footer's oversized name, letters lifting into place once it comes into view.
+ *  Not tied to scroll position: the footer outlives page changes, so measured positions go stale. */
 export function RisingWordmark() {
   const root = useRef<HTMLParagraphElement>(null);
 
@@ -11,7 +12,19 @@ export function RisingWordmark() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.from("span", { yPercent: 70, stagger: 0.06, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: 0.5 } });
+        const el = root.current;
+        if (!el) return;
+        const rise = gsap.from("span", { yPercent: 70, stagger: 0.05, duration: 0.9, ease: "expo.out", paused: true });
+        const seen = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            rise.play();
+            seen.disconnect();
+          },
+          { threshold: 0.15 },
+        );
+        seen.observe(el);
+        return () => seen.disconnect();
       });
     },
     { scope: root },

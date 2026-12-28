@@ -55,7 +55,7 @@ export default function CustomSoftwarePage() {
         <section className="day gutter py-20 lg:py-36">
           <Handover />
         </section>
-        <NextPage ground="blue" title="Tell us the story" body="Who’s doing the job, what gets in their way and what would a good day look like? We’ll take it from there." next={{ href: "/solutions/ai-consulting-strategy", label: "Strategy" }} />
+        <NextPage form="frame" ground="blue" title="Tell us the story" body="Who’s doing the job, what gets in their way and what would a good day look like? We’ll take it from there." next={{ href: "/solutions/ai-consulting-strategy", label: "Strategy" }} />
       </main>
     </PageTransition>
   );

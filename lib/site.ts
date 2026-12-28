@@ -30,7 +30,6 @@ export const companyLinks: SiteLink[] = [
   { href: "/process", label: "Our process", note: "From first call to finished work" },
   { href: "/faqs", label: "FAQs", note: "Straight answers" },
   { href: "/contact", label: "Contact us", note: "Talk to the people who build" },
-  { href: "/get-started", label: "Get started", note: "Shape your first project" },
 ];
 
 export const legalLinks: SiteLink[] = [

@@ -1,9 +1,9 @@
 import { ImageBand } from "@/components/page/ImageBand";
-import { LitText } from "@/components/page/LitText";
 import { NextPage } from "@/components/page/NextPage";
 import { PageHero } from "@/components/page/PageHero";
 import { PageTransition } from "@/components/page/PageTransition";
 import { FloorPlan } from "@/components/signature/FloorPlan";
+import { StreetAtDusk } from "@/components/signature/StreetAtDusk";
 import { Struck } from "@/components/signature/Struck";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { pageMeta } from "@/lib/site";
@@ -53,17 +53,8 @@ export default function RealEstatePage() {
             </div>
           ))}
         </section>
-        <section className="relative bg-void py-28 lg:py-44">
-          <div className="gutter">
-            <LitText className="type-lg max-w-[24ch]">Software can find a buyer three bedrooms and a garden. Your agent knows they’ll choose the one with the light.</LitText>
-            <div className="mt-24 grid gap-8 border-t border-gunmetal pt-10 text-lg text-silver lg:mt-36 lg:grid-cols-[1fr_1.4fr_1.4fr] lg:gap-[4vw]">
-              <h2 className="display type-md text-frost">Fair by design</h2>
-              <p>Housing decisions change lives, so our systems don’t score or rank the people who apply. They collect what’s needed and pass it to a person.</p>
-              <p>Listings are checked for wording that could exclude someone, and descriptions stick to what the survey supports.</p>
-            </div>
-          </div>
-        </section>
-        <NextPage title="Open the door" body="Forward us a typical week of enquiries. We’ll show you how each one could have been answered." next={{ href: "/industries/ecommerce", label: "E-commerce" }} />
+        <StreetAtDusk />
+        <NextPage form="tower" title="Open the door" body="Forward us a typical week of enquiries. We’ll show you how each one could have been answered." next={{ href: "/industries/ecommerce", label: "E-commerce" }} />
       </main>
     </PageTransition>
   );

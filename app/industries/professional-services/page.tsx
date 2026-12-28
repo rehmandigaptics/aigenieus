@@ -3,6 +3,7 @@ import { NextPage } from "@/components/page/NextPage";
 import { PageHero } from "@/components/page/PageHero";
 import { PageTransition } from "@/components/page/PageTransition";
 import { Reveal } from "@/components/page/Reveal";
+import { ClientWalls } from "@/components/signature/ClientWalls";
 import { ContractReader } from "@/components/signature/ContractReader";
 import { Struck } from "@/components/signature/Struck";
 import { SplitReveal } from "@/components/ui/SplitReveal";
@@ -50,16 +51,8 @@ export default function ProfessionalServicesPage() {
             { problem: "Friday’s timesheet", answer: "Filled in by Thursday", body: "Drafted from the diary and the documents you worked on. You approve each line." },
           ]}
         />
-        <section className="brushed py-24 text-void lg:py-36">
-          <div className="gutter">
-            <SplitReveal className="display text-[clamp(2.3rem,5.6vw,7.0rem)]">Walls that hold</SplitReveal>
-            <div className="mt-12 grid gap-8 text-lg lg:ml-auto lg:mt-20 lg:w-[62vw] lg:grid-cols-2 lg:gap-[4vw] lg:text-xl">
-              <p>The system respects the same permissions your people have. If someone can’t open a client’s file, it won’t quote from it either.</p>
-              <p>It can run in your own cloud, and client material isn’t used to train public models. Privileged work stays privileged.</p>
-            </div>
-          </div>
-        </section>
-        <NextPage title="Put your past work to work" body="It’s a very fast junior who never minds being checked. The signature is still yours. Which document has your firm written a hundred times?" ground="blue" next={{ href: "/product", label: "Product" }} />
+        <ClientWalls />
+        <NextPage form="columns" title="Put your past work to work" body="It’s a very fast junior who never minds being checked. The signature is still yours. Which document has your firm written a hundred times?" ground="blue" next={{ href: "/product", label: "Product" }} />
       </main>
     </PageTransition>
   );

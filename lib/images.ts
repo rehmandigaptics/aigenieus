@@ -22,7 +22,6 @@ export type ImageKey =
   | "process"
   | "faqs"
   | "contact"
-  | "start"
   // Second pictures, further down their pages.
   | "about2"
   | "about3"

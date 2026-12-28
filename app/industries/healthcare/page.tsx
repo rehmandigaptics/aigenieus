@@ -65,7 +65,7 @@ export default function HealthcarePage() {
             </Reveal>
           </div>
         </section>
-        <NextPage ground="day" title="Give the evening back" body="Begin with one clinic and one kind of letter. If the staff don’t want to keep it, we haven’t finished." next={{ href: "/industries/real-estate", label: "Real estate" }} />
+        <NextPage form="helix" ground="day" title="Give the evening back" body="Begin with one clinic and one kind of letter. If the staff don’t want to keep it, we haven’t finished." next={{ href: "/industries/real-estate", label: "Real estate" }} />
       </main>
     </PageTransition>
   );

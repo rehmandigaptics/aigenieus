@@ -3,7 +3,7 @@ import type { GlyphName } from "@/components/ui/HexGlyph";
 /** All homepage copy lives here so it can be edited without touching layout. */
 
 export const CONTACT_EMAIL = "hello@aigenieus.com";
-export const CONTACT_HREF = "/get-started";
+export const CONTACT_HREF = "/contact";
 
 export const ecosystem = [
   { name: "Claude", role: "Reasoning and long documents" },

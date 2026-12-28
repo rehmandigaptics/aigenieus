@@ -3,6 +3,7 @@ import { NextPage } from "@/components/page/NextPage";
 import { PageHero } from "@/components/page/PageHero";
 import { PageTransition } from "@/components/page/PageTransition";
 import { LedgerMatch } from "@/components/signature/LedgerMatch";
+import { RulesAndReading } from "@/components/signature/RulesAndReading";
 import { Struck } from "@/components/signature/Struck";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { pageMeta } from "@/lib/site";
@@ -65,17 +66,8 @@ export default function FinancePage() {
           </div>
         </section>
         <ImageBand name="finance2" as="slats" />
-        <section className="py-28 lg:py-44">
-          <div className="gutter">
-            <SplitReveal className="display type-giant lg:!text-[5.6vw]">Rules for rules. Models for reading.</SplitReveal>
-            <div className="mt-12 grid gap-12 text-lg text-silver lg:mt-20 lg:grid-cols-[1fr_1fr_0.7fr] lg:gap-[4vw] lg:text-xl">
-              <p>Sums, limits and tax logic run as ordinary code, so the same input always gives the same answer. We never ask a language model to do arithmetic.</p>
-              <p>The model does what it’s good at: reading a crumpled receipt, understanding an odd reference and writing the question to a supplier.</p>
-              <p className="text-lg text-steel">Our systems support your team’s work. They don’t give investment advice or make lending decisions.</p>
-            </div>
-          </div>
-        </section>
-        <NextPage ground="day" title="Close the month calmly" body="Month end should be a quiet afternoon. Tell us which reconciliation takes longest. It’s usually the right place to begin." next={{ href: "/industries/education", label: "Education" }} />
+        <RulesAndReading />
+        <NextPage form="coins" ground="day" title="Close the month calmly" body="Month end should be a quiet afternoon. Tell us which reconciliation takes longest. It’s usually the right place to begin." next={{ href: "/industries/education", label: "Education" }} />
       </main>
     </PageTransition>
   );

@@ -46,7 +46,7 @@ export default function GenerativePage() {
             <VoiceCheck />
           </div>
         </section>
-        <NextPage title="Keep your voice" body="Send us three things you’ve written and liked. That’s how the tool learns what good sounds like." next={{ href: "/solutions/chatbots-virtual-assistants", label: "Assistants" }} />
+        <NextPage form="bloom" title="Keep your voice" body="Send us three things you’ve written and liked. That’s how the tool learns what good sounds like." next={{ href: "/solutions/chatbots-virtual-assistants", label: "Assistants" }} />
       </main>
     </PageTransition>
   );

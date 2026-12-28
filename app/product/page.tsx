@@ -63,7 +63,7 @@ export default function ProductPage() {
             </Reveal>
           </div>
         </section>
-        <NextPage ground="day" title="See it with your work" body="We’ll set up a walkthrough using a task from your business instead of our sample one." action="Ask for a walkthrough" href="/contact" next={{ href: "/process", label: "Our process" }} />
+        <NextPage form="screen" ground="day" title="See it with your work" body="We’ll set up a walkthrough using a task from your business instead of our sample one." action="Ask for a walkthrough" href="/contact" next={{ href: "/process", label: "Our process" }} />
       </main>
     </PageTransition>
   );

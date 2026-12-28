@@ -58,7 +58,7 @@ export default function AgentsPage() {
             </Reveal>
           </div>
         </section>
-        <NextPage ground="day" title="Give it one job" body="The best first agent has a narrow job and an owner who knows it well. Who’s that on your team?" next={{ href: "/solutions/business-process-automation", label: "Automation" }} />
+        <NextPage form="orbit" ground="day" title="Give it one job" body="The best first agent has a narrow job and an owner who knows it well. Who’s that on your team?" next={{ href: "/solutions/business-process-automation", label: "Automation" }} />
       </main>
     </PageTransition>
   );

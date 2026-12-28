@@ -20,7 +20,8 @@ export const viewport: Viewport = { themeColor: "#050608" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} antialiased`}>
-      <body>
+      {/* Browser extensions such as ColorZilla add attributes to body before React loads. */}
+      <body suppressHydrationWarning>
         <SmoothScroll />
         <a
           href="#main"

@@ -42,7 +42,7 @@ export default function SolutionsPage() {
             ))}
           </Reveal>
         </section>
-        <NextPage title="Bring us the messy one" body="Describe the task in your own words. We’ll tell you which approach fits, even if it’s none of these." next={{ href: "/solutions/ai-agent-development", label: "AI agents" }} />
+        <NextPage form="cube" title="Bring us the messy one" body="Describe the task in your own words. We’ll tell you which approach fits, even if it’s none of these." next={{ href: "/solutions/ai-agent-development", label: "AI agents" }} />
       </main>
     </PageTransition>
   );

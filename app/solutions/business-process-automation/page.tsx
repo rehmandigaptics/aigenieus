@@ -67,7 +67,7 @@ export default function AutomationPage() {
           <LitText className="type-lg max-w-[24ch]">When something doesn’t fit the pattern, the workflow stops, keeps its place and asks one clear question.</LitText>
           <p className="mt-10 max-w-lg text-lg text-silver lg:ml-auto lg:text-xl">Every run is logged with its inputs and its outcome. If a system goes down, jobs wait in line and resume, so nothing is quietly lost.</p>
         </section>
-        <NextPage ground="blue" title="Retire the spreadsheet" body="Send us the process everyone complains about. A rough sketch or a list of steps is plenty." next={{ href: "/solutions/generative-ai", label: "Generative AI" }} />
+        <NextPage form="belt" ground="blue" title="Retire the spreadsheet" body="Send us the process everyone complains about. A rough sketch or a list of steps is plenty." next={{ href: "/solutions/generative-ai", label: "Generative AI" }} />
       </main>
     </PageTransition>
   );

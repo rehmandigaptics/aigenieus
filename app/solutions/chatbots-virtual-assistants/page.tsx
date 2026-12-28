@@ -66,7 +66,7 @@ export default function ChatbotsPage() {
         <section className="gutter py-28 lg:py-44">
           <LitText className="type-lg max-w-[24ch]">After launch, we read the conversations that went badly. That’s where the next improvement always is.</LitText>
         </section>
-        <NextPage ground="day" title="Let’s talk about talking" body="Share the ten questions your team answers most. That’s enough to build a first version." next={{ href: "/solutions/custom-ai-software", label: "Custom software" }} />
+        <NextPage form="ripple" ground="day" title="Let’s talk about talking" body="Share the ten questions your team answers most. That’s enough to build a first version." next={{ href: "/solutions/custom-ai-software", label: "Custom software" }} />
       </main>
     </PageTransition>
   );

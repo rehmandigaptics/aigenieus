@@ -4,7 +4,7 @@ import { NextPage } from "@/components/page/NextPage";
 import { PageHero } from "@/components/page/PageHero";
 import { PageTransition } from "@/components/page/PageTransition";
 import { Reveal } from "@/components/page/Reveal";
-import { IndustryColumns } from "@/components/signature/IndustryColumns";
+import { IndustryCards } from "@/components/signature/IndustryCards";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { pageMeta } from "@/lib/site";
 
@@ -22,7 +22,17 @@ export default function IndustriesPage() {
     <PageTransition>
       <main id="main">
         <PageHero name="Industries" title={["Every trade", "has its", "own mess"]} intro="We learn yours before we suggest anything. The rules, the odd exceptions and the jargon all matter." form="city" />
-        <IndustryColumns />
+        <section className="day py-24 lg:py-36">
+          <div className="gutter">
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-[6vw]">
+              <SplitReveal className="display max-w-[14ch] text-[clamp(2.3rem,4.6vw,5.4rem)]">Which one looks like your week?</SplitReveal>
+              <p className="max-w-md text-lg text-silver lg:justify-self-end lg:self-end lg:text-xl">Six trades, each with one everyday job already handled. The scenes are examples.</p>
+            </div>
+            <div className="mt-12 lg:mt-20">
+              <IndustryCards />
+            </div>
+          </div>
+        </section>
         <section className="py-24 lg:py-36">
           <div className="gutter">
             <SplitReveal className="display type-giant lg:!text-[5.6vw]">Different worlds, familiar problems</SplitReveal>
@@ -48,7 +58,7 @@ export default function IndustriesPage() {
         <section className="brushed gutter py-28 text-void lg:py-44">
           <SplitReveal className="display type-lg max-w-[24ch]">Not on the list? Good. The most interesting projects usually start with “ours is a bit unusual”.</SplitReveal>
         </section>
-        <NextPage ground="blue" title="Teach us your trade" body="Spend half an hour telling us how your day really goes. We’ll come back with ideas that fit it." next={{ href: "/industries/healthcare", label: "Healthcare" }} />
+        <NextPage form="city" ground="blue" title="Teach us your trade" body="Spend half an hour telling us how your day really goes. We’ll come back with ideas that fit it." next={{ href: "/industries/healthcare", label: "Healthcare" }} />
       </main>
     </PageTransition>
   );

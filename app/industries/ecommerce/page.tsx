@@ -1,17 +1,16 @@
 import { ImageBand } from "@/components/page/ImageBand";
-import { LitText } from "@/components/page/LitText";
 import { NextPage } from "@/components/page/NextPage";
 import { PageHero } from "@/components/page/PageHero";
 import { PageTransition } from "@/components/page/PageTransition";
-import { Reveal } from "@/components/page/Reveal";
+import { CatalogueDraft } from "@/components/signature/CatalogueDraft";
 import { ParcelJourney } from "@/components/signature/ParcelJourney";
+import { PeakSeason } from "@/components/signature/PeakSeason";
+import { ShopConnections } from "@/components/signature/ShopConnections";
 import { Struck } from "@/components/signature/Struck";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta("/industries/ecommerce", "E-commerce AI solutions", "AI for online retail: product advice, catalogue content, stock, delivery updates and returns that connect with the shop you already run.", "ecommerce");
-
-const catalogue = ["Titles", "Descriptions", "Size guides", "Translations", "Alt text", "Search terms", "Comparisons", "Care notes"];
 
 export default function EcommercePage() {
   return (
@@ -37,35 +36,10 @@ export default function EcommercePage() {
           ]}
         />
         <ImageBand name="ecommerce2" as="pan" />
-        <section className="overflow-hidden py-24 lg:py-36">
-          <div className="gutter grid gap-6 lg:grid-cols-2 lg:gap-[6vw]">
-            <SplitReveal className="display type-lg max-w-[14ch]">A catalogue that writes itself, then waits for you</SplitReveal>
-            <p className="max-w-lg text-lg text-silver lg:self-end lg:text-xl">Drafted from supplier data and your own photographs. Your team approves by the batch and corrects by exception.</p>
-          </div>
-          <Reveal as="ul" className="gutter mt-14 flex flex-wrap items-baseline gap-x-[2.4vw] gap-y-1 lg:mt-20">
-            {catalogue.map((c, i) => (
-              <li key={c} className={`display text-[clamp(2.3rem,5vw,6.3rem)] ${i % 3 === 1 ? "text-volt" : i % 3 === 2 ? "text-steel" : ""}`}>
-                {c}
-              </li>
-            ))}
-          </Reveal>
-        </section>
-        <section className="blue grid lg:grid-cols-2">
-          <div className="gutter bg-[#050608] py-20 text-white lg:py-32">
-            <p className="text-xl font-semibold">An ordinary Tuesday</p>
-            <p className="display mt-10 text-[clamp(2.3rem,5vw,6.3rem)] lg:mt-40">Same speed</p>
-            <p className="mt-6 max-w-md text-lg text-[#c6ccd5] lg:text-xl">Refunds above your limit wait for a person, whatever the season. So do messages from anyone who’s upset.</p>
-          </div>
-          <div className="gutter py-20 lg:py-32">
-            <p className="text-xl font-semibold">Peak season</p>
-            <p className="display mt-10 text-[clamp(2.3rem,5vw,6.3rem)] lg:mt-40">Same promise</p>
-            <p className="mt-6 max-w-md text-lg lg:text-xl">When orders triple, questions do too. The assistant keeps answering at the same speed and passes only the hard ones on.</p>
-          </div>
-        </section>
-        <section className="gutter py-28 lg:py-44">
-          <LitText className="type-lg max-w-[24ch]">We connect to the shop, warehouse and helpdesk you already use. Your customers won’t notice a thing, except that it works.</LitText>
-        </section>
-        <NextPage ground="blue" title="Fix the return trip" body="Tell us your most common return reason. It’s often the cheapest problem to solve." next={{ href: "/industries/finance", label: "Finance" }} />
+        <CatalogueDraft />
+        <PeakSeason />
+        <ShopConnections />
+        <NextPage form="parcel" ground="blue" title="Fix the return trip" body="Tell us your most common return reason. It’s often the cheapest problem to solve." next={{ href: "/industries/finance", label: "Finance" }} />
       </main>
     </PageTransition>
   );

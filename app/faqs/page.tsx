@@ -16,7 +16,7 @@ export default function FaqsPage() {
           <FaqBrowser />
         </section>
         <ImageBand name="faqs" />
-        <NextPage ground="blue" title="Still wondering?" body="Send the question that isn’t here. A person who builds these systems will reply." action="Ask us" href="/contact" next={{ href: "/get-started", label: "Get started" }} />
+        <NextPage form="question" ground="blue" title="Still wondering?" body="Send the question that isn’t here. A person who builds these systems will reply." action="Ask us" href="/contact" next={{ href: "/solutions", label: "Solutions" }} />
       </main>
     </PageTransition>
   );
