@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { MenuPanel } from "@/components/layout/MenuPanel";
 import { Logo } from "@/components/ui/Logo";
 import { MagneticLink } from "@/components/ui/MagneticLink";
 import { CONTACT_HREF } from "@/lib/content";
@@ -168,35 +169,7 @@ export function Navbar() {
       </div>
 
       {mainNav.map(({ href, label, children, lead }) =>
-        children ? (
-          <div
-            key={href}
-            id={`panel-${label}`}
-            inert={panel !== label}
-            onPointerEnter={keep}
-            className={`gutter absolute inset-x-0 top-full hidden grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-[4vw] bg-graphite pb-14 pt-10 shadow-[0_60px_80px_-20px_#000] transition-[clip-path,visibility] duration-500 ease-out-expo lg:grid ${
-              panel === label ? "visible [clip-path:inset(0_0_-6rem)]" : "invisible [clip-path:inset(0_0_100%)]"
-            }`}
-          >
-            <Link href={href} className="group flex flex-col justify-between gap-10">
-              <span className="display type-xl">{label}</span>
-              <span className="text-silver transition-colors group-hover:text-frost">
-                {lead}
-                <span className="mt-1 block h-px w-28 origin-left bg-volt transition-transform duration-500 ease-out-expo group-hover:scale-x-150" />
-              </span>
-            </Link>
-            <ul className="grid grid-cols-2 gap-x-[3vw]">
-              {children.map((link) => (
-                <li key={link.href} className="border-t border-gunmetal">
-                  <Link href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="group block py-4">
-                    <span className="block text-xl font-semibold tracking-tight transition-transform duration-500 ease-out-expo group-hover:translate-x-2">{link.label}</span>
-                    <span className="mt-0.5 block text-steel transition-colors group-hover:text-silver">{link.note}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null,
+        children ? <MenuPanel key={href} id={`panel-${label}`} label={label} href={href} lead={lead!} links={children} open={panel === label} pathname={pathname} onPointerEnter={keep} /> : null,
       )}
 
       <div
