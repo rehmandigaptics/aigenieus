@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -40,5 +41,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # While the repository's Pages source is "Deploy from a branch", GitHub also
+      # publishes the README on every push. Let that finish first so this site wins.
+      - name: Wait for GitHub's own branch publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            left=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=50" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment" and .status != "completed")] | length')
+            echo "Branch publishes still running: $left"
+            [ "$left" = "0" ] && exit 0
+            sleep 10
+          done
+          echo "The branch publish did not finish in time" && exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
